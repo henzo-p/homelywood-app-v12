@@ -16,16 +16,12 @@ h1,h2{line-height:1;margin:0}a{color:var(--go)}.w{max-width:960px;margin:0 auto;
 .hdr img{height:34px;border-radius:4px}
 .hdr-tag{font-size:12px;color:var(--mt);letter-spacing:.06em;text-transform:uppercase}
 .v{display:none}.v.on{display:block}
-.hero{min-height:380px;display:flex;align-items:flex-end;padding:32px 16px;background:linear-gradient(180deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.82) 30%,rgba(0,0,0,0.72) 60%,rgba(0,0,0,0.55) 100%),url('img/hero-bg.jpg') center/cover no-repeat; border-bottom:1px solid var(--ln)}
+.hero{min-height:380px;display:flex;align-items:flex-end;padding:32px 16px;background:linear-gradient(180deg,#1118 0%,#111c 55%,#111 100%),radial-gradient(circle at 75% 25%,#f2a90033,transparent 50%),#181510;border-bottom:1px solid var(--ln)}
 .hero-in{max-width:960px;margin:0 auto;width:100%}
-.hero-in .hero-card{background:rgba(0,0,0,0.55);border:1px solid rgba(242,169,0,0.25);border-radius:14px;padding:20px 18px;backdrop-filter:blur(2px)}
-.hero-logo{display:block;width:100%;max-width:220px;height:auto;margin:0 auto 14px}
-@media(min-width:480px){.hero-logo{max-width:280px}}
-@media(min-width:768px){.hero-logo{max-width:360px}}
 .eyebrow{display:inline-block;background:var(--go);color:#111;font-family:"Bebas Neue",sans-serif;font-size:15px;padding:3px 10px;border-radius:4px;letter-spacing:.06em;margin-bottom:10px}
-.hero h1{font-size:clamp(34px,7vw,56px);margin-bottom:8px}.hero h1 b{color:var(--go);font-weight:400}
-.hero p{color:#fff;max-width:560px;margin:0 0 18px;font-size:15px;line-height:1.5}
-.btns{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.hero h1{font-size:clamp(44px,8vw,72px);margin-bottom:8px}.hero h1 b{color:var(--go);font-weight:400}
+.hero p{color:var(--mt);max-width:560px;margin:0 0 18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--go);color:#111;border:none;border-radius:8px;padding:11px 18px;font-size:20px;text-decoration:none;cursor:pointer;transition:transform .12s,background .15s}
 .btn:hover{background:#ffba1a}.btn:active{transform:scale(.98)}
 .btn.l{background:transparent;color:var(--tx);border:1.5px solid var(--ln)}.btn.l:hover{border-color:var(--go);color:var(--go)}
@@ -94,11 +90,7 @@ nav.bt a.on{color:var(--go)}
       <div class="hdr-tag">Pub &amp; Restaurant · Livigno</div>
     </div>
   </a>
-  <div id="hoy" data-lang="it" style="font-size:13px;color:var(--go);font-weight:700">Oggi (mercoledì): 12:00–23:00</div>
-  <div class="lang-sw" role="group" aria-label="Lingua globale" style="margin-left:auto;">
-    <button type="button" class="on" data-lang="it">IT</button>
-    <button type="button" data-lang="en">EN</button>
-  </div>
+  <div id="hoy" style="font-size:13px;color:var(--go);font-weight:700">Oggi (mercoledì): 12:00–23:00</div>
 </header>
 <div id="al" role="status" aria-live="polite"></div>
 
@@ -106,16 +98,13 @@ nav.bt a.on{color:var(--go)}
   <section class="v" id="v-home">
     <div class="hero">
       <div class="hero-in">
-        <div class="hero-card">
-          <img src="img/logo-hero.png" alt="Homelywood" class="hero-logo">
-          <span class="eyebrow">OFFICIAL FOOD MENU 2027 · LIVIGNO</span>
-          <h1>BURGER, PASTA, PIZZA &amp; <b>BORSA DELLA BIRRA</b></h1>
-          <p>100% Australian Black Angus, pasta fresca fatta in casa, specialità al forno, griglia Churrasco e birre alla spina con prezzi in tempo reale.</p>
-          <div class="btns">
-            <a class="btn" href="#menu">SFOGLIA IL MENÙ 2027</a>
-            <a class="btn l" href="#borsa">BORSA DELLA BIRRA</a>
-            <a class="btn l" href="#prenota">PRENOTA TAVOLO</a>
-          </div>
+        <span class="eyebrow">OFFICIAL FOOD MENU 2027 · LIVIGNO</span>
+        <h1>BURGER, PASTA, PIZZA &amp; <b>BORSA DELLA BIRRA</b></h1>
+        <p>100% Australian Black Angus, pasta fresca fatta in casa, specialità al forno, griglia Churrasco e birre alla spina con prezzi in tempo reale.</p>
+        <div class="btns">
+          <a class="btn" href="#menu">SFOGLIA IL MENÙ 2027</a>
+          <a class="btn l" href="#borsa">BORSA DELLA BIRRA</a>
+          <a class="btn l" href="#prenota">PRENOTA TAVOLO</a>
         </div>
       </div>
     </div>
@@ -259,26 +248,12 @@ nav.bt a.on{color:var(--go)}
 
 <script>
 const LOGO="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#f2a900"/><text x="32" y="45" font-family="Impact,sans-serif" font-size="36" fill="#111" text-anchor="middle">HW</text></svg>');
-
-// Funzione per cambiare lingua
-function changeLang(newLang) {
-  lang = newLang;
-  translateAll();
-  $$(".lang-sw button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
-  rMenu();
-}
-
-// Inizializzazione
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const eu=n=>n.toFixed(2).replace(".",",")+" €",esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sv=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+$$(".lg").forEach(i=>i.src=LOGO);
 
-// Stato globale
-let cat=0,cart={},qStr="";
-let lang = sv('lang') || 'it';
-
-// Oggetto traduzioni globale
-const T = {
+const M=[
 {t:"1. Patatine e Contorni",en:"1. Fries & Sides",s:"Patatine croccanti e sfizi da intingere",sen:"Crispy fries & dipping sides",nw:0,i:[
 ["Patatine Fry'n'Dip Classiche*","Classic Fry'n'Dip*","Croccanti patatine con buccia dal taglio a barchetta ideali da intingere, servite in tegame di ferro","Crispy skin-on U-shaped fries, specially cut for dipping, served in a hot iron skillet",6.5,"1",["vegetariano"],""],
 ["Petali di Patate Croccanti*","Crunchy Petals*","Petali di patate con buccia dalla panatura extra-croccante","Skin-on, curved potato slices coated in an extra-crispy batter",7,"1",["new","vegetariano"],""],
@@ -415,233 +390,7 @@ const T = {
 ]}
 ];
 
-let cat=0,cart={},qStr="";
-let lang = sv('lang') || 'it';
-
-// Oggetto traduzioni globale
-const T = {
-  // Header
-  "hoy": {
-    it: "Oggi ({day}): {time}",
-    en: "Today ({day}): {time}"
-  },
-  // Hero
-  "eyebrow": {
-    it: "OFFICIAL FOOD MENU 2027 · LIVIGNO",
-    en: "OFFICIAL FOOD MENU 2027 · LIVIGNO"
-  },
-  "heroTitle": {
-    it: "BURGER, PASTA, PIZZA &amp; <b>BORSA DELLA BIRRA</b>",
-    en: "BURGERS, PASTA, PIZZA &amp; <b>BEER MARKET</b>"
-  },
-  "heroDesc": {
-    it: "100% Australian Black Angus, pasta fresca fatta in casa, specialità al forno, griglia Churrasco e birre alla spina con prezzi in tempo reale.",
-    en: "100% Australian Black Angus, homemade pasta, oven specialties, grilled Churrasco and draft beers with real-time prices."
-  },
-  "btnMenu": {
-    it: "SFOGLIA IL MENÙ 2027",
-    en: "BROWSE THE MENU 2027"
-  },
-  "btnBorsa": {
-    it: "BORSA DELLA BIRRA",
-    en: "BEER MARKET"
-  },
-  "btnPrenota": {
-    it: "PRENOTA TAVOLO",
-    en: "RESERVE A TABLE"
-  },
-  // Sezione Borsa
-  "borsaTitle": {
-    it: "BORSA DELLA <b>BIRRA</b>",
-    en: "BEER <b>MARKET</b>"
-  },
-  "borsaNote": {
-    it: "Prezzi live delle birre alla spina. ★ = i tuoi preferiti (max 3): quando uno crolla ti avvisiamo con timer. Modalità demo: i prezzi si muovono da soli ogni pochi secondi.",
-    en: "Live beer prices. ★ = your favorites (max 3): we notify you when a price drops. Demo mode: prices move automatically every few seconds."
-  },
-  "btnSimula": {
-    it: "SIMULA UN CRASH",
-    en: "SIMULATE A CRASH"
-  },
-  // Sezione Info
-  "infoTitle": {
-    it: "DOVE <b>SIAMO</b>",
-    en: "WHERE <b>WE ARE</b>"
-  },
-  "infoCardTitle": {
-    it: "Homelywood Pub &amp; Restaurant",
-    en: "Homelywood Pub &amp; Restaurant"
-  },
-  "infoCardText": {
-    it: "Livigno (SO) · dal 2003<br>Tel. <a href='tel:+39342997890'>+39 342 997 890</a><br>Instagram <a href='https://www.instagram.com/_homelywoodpub_/' rel='noopener'>@_homelywoodpub_</a>",
-    en: "Livigno (SO) · since 2003<br>Tel. <a href='tel:+39342997890'>+39 342 997 890</a><br>Instagram <a href='https://www.instagram.com/_homelywoodpub_/' rel='noopener'>@_homelywoodpub_</a>"
-  },
-  "infoTitleOrari": {
-    it: "ORARI",
-    en: "HOURS"
-  },
-  "infoNote": {
-    it: "Prototipo: ordini, prenotazioni e pagamenti sono simulati e non sono ancora collegati a Bacco né a un provider di pagamento. Bevi responsabilmente.",
-    en: "Demo: orders, reservations and payments are simulated and not yet connected to Bacco or a payment provider. Drink responsibly."
-  },
-  // Carrello
-  "cartTitle": {
-    it: "IL TUO <b>ORDINE</b>",
-    en: "YOUR <b>ORDER</b>"
-  },
-  "cartAsporto": {
-    it: "Asporto",
-    en: "Takeaway"
-  },
-  "cartConsegna": {
-    it: "Consegna a Livigno",
-    en: "Delivery to Livigno"
-  },
-  "cartConfirm": {
-    it: "CONFERMA E PAGA",
-    en: "CONFIRM AND PAY"
-  },
-  "cartNote": {
-    it: "Costo di consegna: da definire.",
-    en: "Delivery cost: to be defined."
-  },
-  // Navigazione
-  "navHome": {
-    it: "Home",
-    en: "Home"
-  },
-  "navMenu": {
-    it: "Menù",
-    en: "Menu"
-  },
-  "navBorsa": {
-    it: "Borsa",
-    en: "Beer Market"
-  },
-  "navPrenota": {
-    it: "Prenota",
-    en: "Reserve"
-  },
-  "navInfo": {
-    it: "Info",
-    en: "Info"
-  },
-  // Sezione Menu
-  "menuTitle": {
-    it: "IL <b>MENÙ 2027</b>",
-    en: "THE <b>MENU 2027</b>"
-  },
-  "menuNote": {
-    it: "Aggiungi i piatti al carrello per asporto o consegna a Livigno. Tutti i burger sono serviti con patatine Fry'n'Dip. Per allergie o intolleranze consulta i numeri riportati su ogni piatto e avvisa lo staff.",
-    en: "Add dishes to the cart for takeaway or delivery to Livigno. All burgers come with Fry'n'Dip fries. For allergies or intolerances, check the numbers on each dish and inform the staff."
-  },
-  "searchPlaceholder": {
-    it: "Cerca piatto o ingrediente (es. Angus, Carbonara, Guinness, Falafel...)",
-    en: "Search dish or ingredient (e.g. Angus, Carbonara, Guinness, Falafel...)"
-  },
-  // Quotazioni Live
-  "quotazioniTitle": {
-    it: "QUOTAZIONI LIVE · <b>BORSA BIRRA</b>",
-    en: "LIVE PRICES · <b>BEER MARKET</b>"
-  },
-  "btnApriBorsa": {
-    it: "APRI TUTTE LE BIRRE &amp; IMPOSTA ALERT ★",
-    en: "OPEN ALL BEERS &amp; SET ALERT ★"
-  }
-};
-
-// Funzione per tradurre e applicare
-function translateAll() {
-  // Aggiorna il testo del header
-  const hoy = document.getElementById('hoy');
-  if (hoy) {
-    const day = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'][new Date().getDay()];
-    const time = '12:00–23:00';
-    hoy.textContent = T.hoy[lang].replace('{day}', day).replace('{time}', time);
-  }
-
-  // Aggiorna il testo della hero
-  const eyebrow = document.querySelector('.eyebrow');
-  const heroTitle = document.querySelector('.hero h1');
-  const heroDesc = document.querySelector('.hero p');
-  const btnMenu = document.querySelector('.hero .btn:first-child');
-  const btnBorsa = document.querySelector('.hero .btn.l:first-child');
-  const btnPrenota = document.querySelector('.hero .btn.l:last-child');
-
-  if (eyebrow) eyebrow.textContent = T.eyebrow[lang];
-  if (heroTitle) heroTitle.innerHTML = T.heroTitle[lang];
-  if (heroDesc) heroDesc.textContent = T.heroDesc[lang];
-  if (btnMenu) btnMenu.textContent = T.btnMenu[lang];
-  if (btnBorsa) btnBorsa.textContent = T.btnBorsa[lang];
-  if (btnPrenota) btnPrenota.textContent = T.btnPrenota[lang];
-
-  // Aggiorna la sezione borsa
-  const borsaTitle = document.querySelector('.v#v-borsa h1');
-  const borsaNote = document.querySelector('.v#v-borsa .note');
-  const btnSimula = document.querySelector('.v#v-borsa button.btn.l');
-
-  if (borsaTitle) borsaTitle.innerHTML = T.borsaTitle[lang];
-  if (borsaNote) borsaNote.textContent = T.borsaNote[lang];
-  if (btnSimula) btnSimula.textContent = T.btnSimula[lang];
-
-  // Aggiorna la sezione info
-  const infoTitle = document.querySelector('.v#v-info h1');
-  const infoCardTitle = document.querySelector('.v#v-info .card .nm');
-  const infoCardText = document.querySelector('.v#v-info .card p');
-  const infoTitleOrari = document.querySelector('.v#v-info h2');
-  const infoNote = document.querySelector('.v#v-info .note');
-
-  if (infoTitle) infoTitle.innerHTML = T.infoTitle[lang];
-  if (infoCardTitle) infoCardTitle.innerHTML = T.infoCardTitle[lang];
-  if (infoCardText) infoCardText.innerHTML = T.infoCardText[lang];
-  if (infoTitleOrari) infoTitleOrari.textContent = T.infoTitleOrari[lang];
-  if (infoNote) infoNote.textContent = T.infoNote[lang];
-
-  // Aggiorna il carrello
-  const cartTitle = document.querySelector('.pn h2');
-  const cartAsporto = document.querySelector('.seg label:first-child input[type=radio] + label');
-  const cartConsegna = document.querySelector('.seg label:last-child input[type=radio] + label');
-  const cartConfirm = document.querySelector('#ordf button[type=submit]');
-  const cartNote = document.querySelector('#ordf .note');
-
-  if (cartTitle) cartTitle.innerHTML = T.cartTitle[lang];
-  if (cartAsporto) cartAsporto.textContent = T.cartAsporto[lang];
-  if (cartConsegna) cartConsegna.textContent = T.cartConsegna[lang];
-  if (cartConfirm) cartConfirm.textContent = T.cartConfirm[lang];
-  if (cartNote) cartNote.textContent = T.cartNote[lang];
-
-  // Aggiorna la navigazione
-  const navHome = document.querySelector('nav.bt a:first-child');
-  const navMenu = document.querySelector('nav.bt a:nth-child(2)');
-  const navBorsa = document.querySelector('nav.bt a:nth-child(3)');
-  const navPrenota = document.querySelector('nav.bt a:nth-child(4)');
-  const navInfo = document.querySelector('nav.bt a:last-child');
-
-  if (navHome) navHome.textContent = T.navHome[lang];
-  if (navMenu) navMenu.textContent = T.navMenu[lang];
-  if (navBorsa) navBorsa.textContent = T.navBorsa[lang];
-  if (navPrenota) navPrenota.textContent = T.navPrenota[lang];
-  if (navInfo) navInfo.textContent = T.navInfo[lang];
-
-  // Aggiorna la sezione menu
-  const menuTitle = document.querySelector('.v#v-menu h1');
-  const menuNote = document.querySelector('.v#v-menu .note');
-  const searchPlaceholder = document.getElementById('msearch');
-
-  if (menuTitle) menuTitle.innerHTML = T.menuTitle[lang];
-  if (menuNote) menuNote.textContent = T.menuNote[lang];
-  if (searchPlaceholder) searchPlaceholder.placeholder = T.searchPlaceholder[lang];
-
-  // Aggiorna le quotazioni live
-  const quotazioniTitle = document.querySelector('.w h2');
-  const btnApriBorsa = document.querySelector('.w p a.btn.l');
-
-  if (quotazioniTitle) quotazioniTitle.innerHTML = T.quotazioniTitle[lang];
-  if (btnApriBorsa) btnApriBorsa.textContent = T.btnApriBorsa[lang];
-
-  // Salva la lingua scelta
-  sv('lang', lang);
-}
+let cat=0,cart={},lang="it",qStr="";
 
 function tagHtml(tags){
   const map={new:["NEW","new"],vegetariano:["V","veg"],vegano:["V / VE","veg"],piccante:["HOT","hot"]};
@@ -749,7 +498,7 @@ $("#msearch").addEventListener("input",e=>{qStr=e.target.value;rMenu()});
 addEventListener("click",e=>{
   const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
   if(d.cat!==undefined){cat=+d.cat;qStr="";$("#msearch").value="";rMenu()}
-  else if(d.lang){changeLang(d.lang)}
+  else if(d.lang){lang=d.lang;$$("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));rMenu()}
   else if(d.add){add(d.add)}
   else if(d.inc){cart[d.inc].q++;rCart()}
   else if(d.dec){if(--cart[d.dec].q<1)delete cart[d.dec];rCart()}
