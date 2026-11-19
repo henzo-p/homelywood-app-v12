@@ -11,7 +11,9 @@ body{margin:0;background:radial-gradient(circle at 50% -10%,#2b2211,transparent 
 h1,h2,h3,.bb,.btn,.chip,.nm,.pr,.subh{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.03em}
 h1,h2{line-height:1;margin:0}a{color:var(--go)}.w{max-width:960px;margin:0 auto;padding:0 16px}
 .ct{font-size:clamp(32px,6vw,46px);margin:18px 0 12px}.ct b{color:var(--go);font-weight:400}
-.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:#0c0c0cf2;backdrop-filter:blur(8px);border-bottom:2px solid var(--go);display:flex;justify-content:space-between;align-items:center;padding:8px 16px}
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:#0c0c0cf2;backdrop-filter:blur(8px);border-bottom:2px solid var(--go);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px}
+#hoy{display:none}
+@media(min-width:760px){#hoy{display:block}}
 .hdr-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx)}
 .hdr img{height:34px;border-radius:4px}
 .hdr-tag{font-size:12px;color:var(--mt);letter-spacing:.06em;text-transform:uppercase}
@@ -102,7 +104,7 @@ nav.bt a.on{color:var(--go)}
     </div>
   </a>
   <div id="hoy" data-lang="it" style="font-size:13px;color:var(--go);font-weight:700">Oggi (mercoledì): 12:00–23:00</div>
-  <div class="lang-dd" role="group" aria-label="Lingua pagina" style="position: absolute; right: 16px; top: 16px;">
+  <div class="lang-dd" role="group" aria-label="Lingua pagina" style="margin-left: auto; position: relative;">
     <button type="button" class="lang-dd-btn" aria-label="Lingua corrente: Italiano" aria-expanded="false">IT ▾</button>
     <div class="lang-dd-menu" hidden>
       <button type="button" data-lang="it">Italiano</button>
